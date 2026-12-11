@@ -23,7 +23,6 @@ dependencies:
   - file
   - filter
   - help
-  - history
   - image
   - layout_builder
   - link
@@ -149,7 +148,6 @@ dependencies:
   - token
   - token_url_plus
   - tour
-  - ui_icons_backport
   - ui_icons_ckeditor5
   - ui_icons_field
   - ui_icons_field_linkit
@@ -186,4 +184,3 @@ themes:
 recipes:
   required:
     - osu_tours
-    - osu_trash
