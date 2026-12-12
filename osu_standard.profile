@@ -2,6 +2,12 @@
 
 /**
  * @file
+ */
+
+declare(strict_types=1);
+
+/**
+ * @file
  * OSU Standard Installation Profile.
  */
 
@@ -41,6 +47,7 @@ function osu_standard_install_tasks(&$install_state) {
     'display_name' => t('Update provided configurations'),
     'display' => TRUE,
   ];
+
   return $tasks;
 }
 
@@ -54,7 +61,7 @@ function osu_standard_install_tasks(&$install_state) {
  *   The Drupal Install State.
  */
 function osu_standard_default_modules(array &$install_state) {
-  \Drupal::service('module_installer')->install([
+  Drupal::service('module_installer')->install([
     'ckeditor_div_manager',
     'osu_story',
     'osu_profile',
@@ -66,7 +73,15 @@ function osu_standard_default_modules(array &$install_state) {
     'osu_library_two_column_50_50',
   ], TRUE);
   // Adding these after to satisfy dependencies.
-  \Drupal::service('module_installer')->install([
+  Drupal::service('module_installer')->install([
+    'group',
+    'gnode',
+    'group_support_revisions',
+    'group_content_menu',
+  ], TRUE);
+  // Make sure group is installe BEFORE our custom modules,.
+  // @todo move everything that basic_group does into a recipe.
+  Drupal::service('module_installer')->install([
     'osu_groups',
     'osu_groups_basic_group',
   ], TRUE);
@@ -79,36 +94,44 @@ function osu_standard_default_modules(array &$install_state) {
  *   The Drupal Install State.
  */
 function osu_standard_update_default_configuration(array &$install_state) {
-  $site_host = \Drupal::request()->getHost();
+  $site_host = Drupal::request()->getHost();
   $site_host = str_replace(['dev.', 'stage.'], '', $site_host);
 
-  $config_factory = \Drupal::configFactory();
+  $config_factory = Drupal::configFactory();
   // Set Google CSE as default search.
   $google_search_settings = $config_factory->getEditable('search.page.google_cse_search');
-  $google_search_config = $google_search_settings->get('configuration');
-  $google_search_config['data_attributes'][] = [
-    'key' => 'data-as_sitesearch',
-    'value' => $site_host,
-  ];
-  $google_search_config['data_attributes'][] = [
-    'key' => 'data-safeSearch',
-    'value' => 'off',
-  ];
-  $google_search_settings->set('configuration', $google_search_config);
-  $google_search_settings->save();
 
+  if (!$google_search_settings->isNew()) {
+    $google_search_config = $google_search_settings->get('configuration');
+    $google_search_config['data_attributes'][] = [
+      'key' => 'data-as_sitesearch',
+      'value' => $site_host,
+    ];
+    $google_search_config['data_attributes'][] = [
+      'key' => 'data-safeSearch',
+      'value' => 'off',
+    ];
+    $google_search_settings->set('configuration', $google_search_config);
+    $google_search_settings->save();
+  }
   // Remove User and Node search.
   $node_search = $config_factory->getEditable('search.page.node_search');
-  $node_search->set('status', FALSE);
-  $node_search->save();
+
+  if (!$node_search->isNew()) {
+    $node_search->set('status', FALSE);
+    $node_search->save();
+  }
   $user_search = $config_factory->getEditable('search.page.user_search');
-  $user_search->set('status', FALSE);
-  $user_search->save();
+
+  if (!$user_search->isNew()) {
+    $user_search->set('status', FALSE);
+    $user_search->save();
+  }
 
   // Add cws_dpla to user 1 and enable cas.
   $super_user = User::load(1);
   /** @var Drupal\cas\Service\CasUserManager $casUserManager */
-  $casUserManager = \Drupal::service('cas.user_manager');
+  $casUserManager = Drupal::service('cas.user_manager');
   $casUserManager->setCasUsernameForAccount($super_user, 'cws_dpla');
 
   // Remove display author information from node Webform type.
