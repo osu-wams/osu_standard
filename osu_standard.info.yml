@@ -183,4 +183,4 @@ themes:
   - madrone
 recipes:
   required:
-    - osu_tours
+    #- osu_tours
