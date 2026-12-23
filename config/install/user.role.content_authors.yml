@@ -35,7 +35,7 @@ dependencies:
 id: content_authors
 label: 'Content Authors'
 weight: -8
-is_admin: null
+is_admin: false
 permissions:
   - 'access block library'
   - 'access content overview'

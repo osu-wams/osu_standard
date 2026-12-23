@@ -87,7 +87,7 @@ dependencies:
 id: dx_administrator
 label: 'DX Administrator'
 weight: 9
-is_admin: null
+is_admin: false
 permissions:
   - 'access administration pages'
   - 'access any webform configuration'

@@ -37,7 +37,7 @@ dependencies:
 id: manage_content
 label: 'Manage Content'
 weight: -7
-is_admin: null
+is_admin: false
 permissions:
   - 'access block library'
   - 'access content overview'

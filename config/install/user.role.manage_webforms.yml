@@ -12,7 +12,7 @@ dependencies:
 id: manage_webforms
 label: 'Manage Webforms'
 weight: 0
-is_admin: null
+is_admin: false
 permissions:
   - 'access any webform configuration'
   - 'access own webform configuration'

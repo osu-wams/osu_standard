@@ -7,7 +7,7 @@ dependencies:
 id: manage_users
 label: 'Manage Users'
 weight: -1
-is_admin: null
+is_admin: false
 permissions:
   - 'access user profiles'
   - 'administer permissions'

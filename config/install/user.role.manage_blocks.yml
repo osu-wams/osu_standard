@@ -15,7 +15,7 @@ dependencies:
 id: manage_blocks
 label: 'Manage Blocks'
 weight: -5
-is_admin: null
+is_admin: false
 permissions:
   - 'access block library'
   - 'access contextual links'

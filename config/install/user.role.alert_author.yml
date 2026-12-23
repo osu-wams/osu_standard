@@ -10,7 +10,7 @@ dependencies:
 id: alert_author
 label: 'Alert Author'
 weight: 5
-is_admin: null
+is_admin: false
 permissions:
   - 'add sitewide alert entities'
   - 'administer sitewide alert entities'

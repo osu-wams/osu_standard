@@ -78,7 +78,7 @@ dependencies:
 id: architect
 label: Architect
 weight: 8
-is_admin: null
+is_admin: false
 permissions:
   - 'access administration pages'
   - 'access any webform configuration'

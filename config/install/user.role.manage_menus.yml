@@ -9,7 +9,7 @@ dependencies:
 id: manage_menus
 label: 'Manage Menus'
 weight: -3
-is_admin: null
+is_admin: false
 permissions:
   - 'access contextual links'
   - 'administer menu'
